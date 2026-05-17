@@ -1,0 +1,11 @@
+{
+  "name": "dealradar",
+  "version": "1.0.0",
+  "description": "AI-powered product price comparison across Indian e-commerce stores",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

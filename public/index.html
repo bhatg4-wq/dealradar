@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DealRadar — Compare Prices Across Every Indian Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8f7f4;color:#1a1a1a;min-height:100vh}
+
+/* Header */
+.hdr{display:flex;align-items:center;gap:12px;padding:10px 24px;background:#fff;border-bottom:1px solid #e8e4dc;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.logo{display:flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;flex-shrink:0}
+.logo-mark{width:28px;height:28px;border-radius:7px;background:#BA7517;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.logo-txt{font-size:16px;font-weight:700;letter-spacing:-0.3px;color:#1a1a1a}
+.logo-txt span{color:#BA7517}
+#hdr-form{flex:1;display:none;gap:8px;max-width:600px}
+#hdr-form input{flex:1;height:36px;padding:0 14px;border:1px solid #ddd;border-radius:8px;font-size:13px;background:#f8f7f4;outline:none;font-family:inherit}
+#hdr-form input:focus{border-color:#BA7517;background:#fff}
+.btn{height:36px;padding:0 16px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s}
+.btn-gold{background:#BA7517;color:#fff}
+.btn-gold:hover{background:#854F0B}
+.btn-outline{background:#fff;border:1px solid #ddd;color:#555}
+.btn-outline:hover{border-color:#BA7517;color:#BA7517;background:#fffbf4}
+#hdr-acts{margin-left:auto;display:flex;gap:8px;flex-shrink:0}
+
+/* Hero */
+.hero{padding:72px 24px 56px;text-align:center;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#fff 0%,#f8f7f4 100%)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 14px;border:1px solid #e8e4dc;border-radius:100px;color:#666;margin-bottom:24px;background:#fff}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:#639922}
+.hero-h1{font-size:clamp(32px,6vw,60px);font-weight:800;letter-spacing:-2px;line-height:1.04;margin-bottom:14px}
+.hero-h1 em{font-style:normal;color:#BA7517}
+.hero-sub{font-size:15px;color:#666;line-height:1.7;max-width:500px;margin-bottom:36px}
+.hero-form{display:flex;gap:10px;width:100%;max-width:560px;margin-bottom:20px}
+.hero-iw{flex:1;position:relative}
+.hero-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#999;font-size:16px;pointer-events:none}
+#hero-inp{width:100%;height:50px;padding:0 14px 0 42px;border:1.5px solid #e8e4dc;border-radius:12px;font-size:15px;background:#fff;color:#1a1a1a;font-family:inherit;outline:none;transition:all 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+#hero-inp:focus{border-color:#BA7517;box-shadow:0 2px 12px rgba(186,117,23,0.15)}
+.hero-btn{height:50px;padding:0 28px;background:#BA7517;border:none;border-radius:12px;color:#fff;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:0 4px 12px rgba(186,117,23,0.3);transition:all 0.15s}
+.hero-btn:hover{background:#854F0B;transform:translateY(-1px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:560px}
+.chip{padding:6px 14px;border:1px solid #e8e4dc;border-radius:100px;font-size:12px;color:#666;cursor:pointer;background:#fff;font-family:inherit;transition:all 0.15s}
+.chip:hover{border-color:#BA7517;color:#BA7517;background:#fffbf4}
+
+/* Store logos row on hero */
+.store-logos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:36px;max-width:540px}
+.store-logo-pill{display:flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid #e8e4dc;border-radius:100px;font-size:11px;font-weight:600;background:#fff;color:#444}
+.store-logo-dot{width:8px;height:8px;border-radius:50%}
+
+.hero-stats{display:flex;gap:40px;margin-top:32px;padding-top:32px;border-top:1px solid #e8e4dc;width:100%;max-width:420px;justify-content:center}
+.stat-val{font-size:26px;font-weight:800;color:#BA7517;letter-spacing:-0.5px}
+.stat-lbl{font-size:11px;color:#999;text-transform:uppercase;letter-spacing:0.8px;margin-top:2px}
+
+/* App body */
+.app-body{max-width:1100px;margin:0 auto;padding:20px 24px}
+.tabs{display:flex;border-bottom:1px solid #e8e4dc;margin-bottom:20px}
+.tab{padding:10px 18px;font-size:13px;color:#888;cursor:pointer;border-bottom:2.5px solid transparent;background:transparent;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:all 0.15s;margin-bottom:-1px}
+.tab.on{color:#BA7517;border-bottom-color:#BA7517;font-weight:600}
+.tab:hover:not(.on){color:#333}
+.layout{display:flex;gap:20px}
+
+/* Sidebar */
+.sidebar{width:190px;flex-shrink:0}
+.fbox{background:#fff;border:1px solid #e8e4dc;border-radius:12px;padding:16px;margin-bottom:14px}
+.ftit{font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:12px}
+.fsec{margin-bottom:18px}
+.rlbl{display:flex;align-items:center;gap:8px;font-size:13px;color:#666;cursor:pointer;margin-bottom:8px;line-height:1.4}
+.rlbl input{accent-color:#BA7517;width:14px;height:14px}
+.rlbl.on{color:#1a1a1a;font-weight:500}
+
+/* Product cards */
+.main{flex:1;min-width:0}
+.pc{background:#fff;border:1px solid #e8e4dc;border-radius:14px;padding:18px;margin-bottom:14px;transition:all 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.pc:hover{border-color:#d4c4a0;box-shadow:0 4px 16px rgba(0,0,0,0.08)}
+.pc.sel{border-color:#BA7517;box-shadow:0 0 0 2px rgba(186,117,23,0.12)}
+.pci{display:flex;gap:16px}
+.pimg{width:80px;height:80px;background:#f8f7f4;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;border:1px solid #e8e4dc}
+.pinfo{flex:1;min-width:0}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.bdg{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;letter-spacing:0.4px;margin-bottom:5px;text-transform:uppercase}
+.bdg-a{background:#FFF3CD;color:#856404}
+.bdg-g{background:#D1FAE5;color:#065F46}
+.bdg-b{background:#DBEAFE;color:#1E40AF}
+.bdg-p{background:#EDE9FE;color:#5B21B6}
+.pname{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.2;color:#1a1a1a}
+.rrow{display:flex;align-items:center;gap:6px;margin-top:4px}
+.stars{color:#F59E0B;font-size:12px}
+.rv{font-size:13px;font-weight:600}
+.rc{font-size:12px;color:#888}
+.pblk{text-align:right;flex-shrink:0}
+.plbl{font-size:10px;color:#888;margin-bottom:2px;text-transform:uppercase;letter-spacing:0.5px}
+.pmain{font-size:22px;font-weight:800;color:#BA7517;letter-spacing:-0.5px;line-height:1}
+.pst{font-size:11px;color:#888;margin-top:3px}
+
+/* Store price pills — now clickable links */
+.spills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.spill{padding:8px 10px;border:1px solid #e8e4dc;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:92px;background:#fafaf8;transition:all 0.15s;text-decoration:none;cursor:pointer;position:relative}
+.spill:hover:not(.oos){transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.1);border-color:#BA7517}
+.spill.low{border-color:#F59E0B;background:#FFFBEB}
+.spill.oos{opacity:0.38;cursor:not-allowed}
+.spill-open-icon{position:absolute;top:5px;right:6px;font-size:9px;color:#BA7517;opacity:0;transition:opacity 0.15s}
+.spill:hover:not(.oos) .spill-open-icon{opacity:1}
+.sstore-dot{width:7px;height:7px;border-radius:50%;margin-bottom:1px}
+.sn{font-size:10px;font-weight:600;color:#555}
+.spill.low .sn{color:#92400E}
+.sp{font-size:13px;font-weight:700;color:#1a1a1a}
+.spill.low .sp{color:#92400E}
+.sd{font-size:10px;color:#059669;font-weight:600}
+.so{font-size:9px;color:#1D4ED8;text-align:center;max-width:86px;line-height:1.3}
+.soos{font-size:9px;color:#DC2626;font-weight:500}
+.sdl{font-size:9px;color:#888}
+
+/* Actions bar */
+.acts{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #f0ece4;align-items:center;flex-wrap:wrap}
+.abt{padding:7px 14px;border:1px solid #e8e4dc;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;background:#fff;color:#666;font-family:inherit;transition:all 0.15s}
+.abt:hover{border-color:#BA7517;color:#BA7517}
+.abt.on{background:#FFF3CD;border-color:#F59E0B;color:#856404}
+
+/* Buy All button — the hero action */
+.buy-all-btn{margin-left:auto;display:flex;align-items:center;gap:8px;padding:8px 18px;background:#BA7517;border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(186,117,23,0.3);transition:all 0.15s;white-space:nowrap}
+.buy-all-btn:hover{background:#854F0B;box-shadow:0 4px 14px rgba(186,117,23,0.4)}
+.buy-all-btn .store-count{background:rgba(255,255,255,0.25);border-radius:100px;padding:1px 7px;font-size:11px}
+
+/* Open all stores modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:#fff;border-radius:16px;padding:24px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.modal-title{font-size:17px;font-weight:700;margin-bottom:4px}
+.modal-sub{font-size:13px;color:#888;margin-bottom:20px}
+.modal-stores{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto}
+.modal-store-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid #e8e4dc;border-radius:10px;transition:all 0.15s}
+.modal-store-row:hover{border-color:#BA7517;background:#fffbf4}
+.modal-store-left{display:flex;align-items:center;gap:10px}
+.modal-store-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.modal-store-name{font-size:14px;font-weight:600}
+.modal-store-price{font-size:14px;font-weight:800;color:#BA7517}
+.modal-store-del{font-size:11px;color:#888;margin-top:1px}
+.modal-store-disc{font-size:11px;color:#059669;font-weight:600}
+.modal-open-btn{padding:6px 14px;background:#BA7517;border:none;border-radius:7px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.modal-open-btn:hover{background:#854F0B}
+.modal-oos-tag{font-size:11px;color:#DC2626;font-weight:500}
+.modal-footer{margin-top:16px;display:flex;justify-content:space-between;align-items:center}
+.modal-open-all{padding:10px 20px;background:#1a1a1a;border:none;border-radius:9px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.modal-open-all:hover{background:#333}
+.modal-close{padding:10px 20px;background:#f8f7f4;border:1px solid #e8e4dc;border-radius:9px;color:#555;font-size:13px;cursor:pointer;font-family:inherit}
+
+/* Loading & shimmer */
+.loading-state{padding:20px 0}
+.load-txt{font-size:14px;color:#888;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.spinner{width:16px;height:16px;border:2.5px solid #e8e4dc;border-top-color:#BA7517;border-radius:50%;animation:spin 0.8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shim{height:180px;border-radius:14px;border:1px solid #e8e4dc;background:linear-gradient(90deg,#f8f7f4 25%,#eeeae4 50%,#f8f7f4 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;margin-bottom:14px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Empty / Error */
+.empty{text-align:center;padding:80px 20px;color:#888}
+.empty-icon{font-size:44px;margin-bottom:14px}
+.empty-title{font-size:17px;font-weight:700;color:#333;margin-bottom:8px}
+.err-box{background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:14px 16px;font-size:13px;color:#B91C1C;margin-bottom:14px}
+
+/* Compare table */
+.ctbl-wrap{overflow-x:auto}
+.ctbl{width:100%;border-collapse:collapse;font-size:13px}
+.ctbl th,.ctbl td{padding:10px 14px;border-bottom:1px solid #f0ece4;text-align:left;vertical-align:top}
+.ctbl thead th{background:#fff;border-bottom:1px solid #e8e4dc;font-weight:600}
+.rlb{color:#888;font-weight:600;font-size:11px;width:130px;vertical-align:middle;text-transform:uppercase;letter-spacing:0.5px}
+.cv{background:#fff;color:#1a1a1a}
+.cth-img{font-size:32px;margin-bottom:6px}
+.cth-n{font-size:14px;font-weight:700;letter-spacing:-0.3px}
+.cth-p{font-size:18px;font-weight:800;color:#BA7517;letter-spacing:-0.4px;margin-top:3px}
+.sbar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-bottom:5px}
+.pro-item{color:#065F46;font-size:12px;margin-bottom:4px;display:flex;gap:5px}
+.con-item{color:#991B1B;font-size:12px;margin-bottom:4px;display:flex;gap:5px}
+
+/* Chat */
+.chat-wrap{display:flex;gap:20px}
+.chat-main{flex:1;min-width:0}
+.cbox{background:#fff;border:1px solid #e8e4dc;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.chdr{padding:14px 18px;border-bottom:1px solid #f0ece4;display:flex;align-items:center;gap:10px;background:#fafaf8}
+.cavt-wrap{width:34px;height:34px;border-radius:9px;background:#FFF3CD;border:1px solid #F59E0B;display:flex;align-items:center;justify-content:center;font-size:16px}
+.cname{font-size:14px;font-weight:700}
+.cstat{font-size:11px;color:#059669;margin-top:1px;display:flex;align-items:center;gap:4px}
+.cstat-dot{width:6px;height:6px;border-radius:50%;background:#059669}
+.cmsgs{height:360px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.cmsg{display:flex;gap:8px;align-items:flex-end}
+.cmsg.user{flex-direction:row-reverse}
+.cavtr{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;font-weight:700}
+.cavtr.ai{background:#FFF3CD;border:1px solid #F59E0B;color:#92400E}
+.cavtr.hm{background:#DBEAFE;border:1px solid #93C5FD;color:#1E40AF}
+.cbbl{max-width:75%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.65;white-space:pre-wrap}
+.cmsg.ai .cbbl{background:#f8f7f4;border:1px solid #e8e4dc;border-bottom-left-radius:3px}
+.cmsg.user .cbbl{background:#BA7517;color:#fff;border-bottom-right-radius:3px}
+.typing{display:flex;gap:4px;align-items:center}
+.typing span{width:6px;height:6px;border-radius:50%;background:#ccc;animation:bo 1.1s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bo{0%,80%,100%{transform:scale(0.7);opacity:0.4}40%{transform:scale(1);opacity:1}}
+.cinp-row{padding:12px 14px;border-top:1px solid #f0ece4;display:flex;gap:8px;background:#fafaf8}
+#chat-inp{flex:1;height:38px;padding:0 14px;border:1px solid #e8e4dc;border-radius:9px;font-size:13px;background:#fff;color:#1a1a1a;font-family:inherit;outline:none}
+#chat-inp:focus{border-color:#BA7517}
+#chat-send{width:38px;height:38px;background:#BA7517;border:none;border-radius:9px;color:#fff;cursor:pointer;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#chat-send:hover{background:#854F0B}
+.sugg-col{width:210px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
+.sbox{background:#fff;border:1px solid #e8e4dc;border-radius:12px;padding:14px}
+.stit{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:10px}
+.sqb{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid #e8e4dc;border-radius:8px;font-size:12px;color:#555;cursor:pointer;background:#fff;font-family:inherit;margin-bottom:6px;line-height:1.4;transition:all 0.15s}
+.sqb:hover{border-color:#BA7517;color:#BA7517;background:#fffbf4}
+.rec-band{display:flex;gap:10px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px}
+.rec{flex-shrink:0;padding:12px 14px;border:1px solid #e8e4dc;border-radius:12px;min-width:138px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.rec-ic{font-size:18px;margin-bottom:6px}
+.rec-lb{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#888;margin-bottom:3px}
+.rec-nm{font-size:13px;font-weight:600;color:#1a1a1a;line-height:1.3}
+.rec-pr{font-size:12px;color:#BA7517;font-weight:600;margin-top:3px}
+.srch-label{font-size:13px;color:#888;margin-bottom:16px}
+.srch-label strong{color:#1a1a1a}
+
+@media(max-width:700px){
+  .layout,.chat-wrap{flex-direction:column}
+  .sidebar,.sugg-col{width:100%}
+  .hero-form{flex-direction:column}
+  .hero-btn{width:100%}
+  .hero-stats{gap:24px}
+  .acts{gap:6px}
+  .buy-all-btn{width:100%;justify-content:center;margin-left:0;margin-top:4px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hdr">
+    <a class="logo" id="btn-home"><div class="logo-mark">⚡</div><div class="logo-txt"><span>Deal</span>Radar</div></a>
+    <div id="hdr-form"><input id="hdr-inp" placeholder="Search any product..."/><button class="btn btn-gold" id="btn-hdr-srch">Search</button></div>
+    <div id="hdr-acts"></div>
+  </header>
+  <div id="view"></div>
+  <div id="modal-container"></div>
+</div>
+
+<script>
+const ALL_STORES = {
+  amazon:     {name:"Amazon",           color:"#FF9900"},
+  flipkart:   {name:"Flipkart",         color:"#2874F0"},
+  meesho:     {name:"Meesho",           color:"#9B2FBF"},
+  snapdeal:   {name:"Snapdeal",         color:"#E40000"},
+  croma:      {name:"Croma",            color:"#67C22A"},
+  reliance:   {name:"Reliance Digital", color:"#E24B4A"},
+  vijaysales: {name:"Vijay Sales",      color:"#1A3C8E"},
+  tatacliq:   {name:"Tata CLiQ",        color:"#C41230"},
+  myntra:     {name:"Myntra",           color:"#FF3F6C"},
+  ajio:       {name:"AJIO",             color:"#2B2B2B"},
+  nykaa:      {name:"Nykaa",            color:"#FC2779"},
+  bigbasket:  {name:"BigBasket",        color:"#84C225"},
+  blinkit:    {name:"Blinkit",          color:"#F8CB00"},
+  zepto:      {name:"Zepto",            color:"#9B1FE8"},
+  jiomart:    {name:"JioMart",          color:"#0A4FA6"},
+  paytmmall:  {name:"Paytm Mall",       color:"#00B9F5"},
+};
+
+const CHIPS = ['Gaming Monitor','Samsung Laptop','Sony Headphones','Washing Machine','Nike Sneakers','4K TV','Air Fryer','Perfume'];
+const QSUGG = ['Which should I buy?','Best value option?','Any hidden issues?','Good for daily use?','Worth the price?','Better alternatives?'];
+
+let S = {
+  view:'home', query:'', prods:[], cmp:[], tab:'results',
+  sort:'relevance', minR:0, msgs:[], chatLoading:false,
+  searching:false, searchErr:'', category:''
+};
+
+const fmt = n => '₹' + Number(n).toLocaleString('en-IN');
+const minP = p => Math.min(...p.stores.filter(s=>s.stock).map(s=>s.price));
+const bestStore = p => { const m=minP(p); return p.stores.find(s=>s.price===m&&s.stock); };
+const inCmp = id => !!S.cmp.find(p=>p.id===id);
+const $ = id => document.getElementById(id);
+const on = (id,ev,fn) => { const e=$(id); if(e) e.addEventListener(ev,fn); };
+
+function render(){
+  const hf=$('hdr-form'), hi=$('hdr-inp'), ha=$('hdr-acts'), vw=$('view');
+  if(!vw) return;
+  hf.style.display = S.view==='home'?'none':'flex';
+  if(hi) hi.value = S.query;
+  let ah='';
+  if(S.cmp.length>0&&S.view==='results')
+    ah=`<button class="btn btn-outline" id="btn-show-cmp">⊟ Compare (${S.cmp.length})</button>`;
+  ha.innerHTML=ah;
+  vw.innerHTML = S.view==='home' ? renderHome() : renderApp();
+  attach();
+  const cm=$('cmsgs'); if(cm) cm.scrollTop=cm.scrollHeight;
+}
+
+function attach(){
+  on('hero-inp','keydown',e=>{ if(e.key==='Enter'){S.query=$('hero-inp').value.trim();startSearch();}});
+  on('hero-go','click',()=>{ S.query=($('hero-inp')||{}).value||'';startSearch(); });
+  on('btn-home','click',()=>{ S={...S,view:'home',prods:[],cmp:[],msgs:[],searchErr:''};render(); });
+  on('hdr-inp','keydown',e=>{ if(e.key==='Enter'){S.query=$('hdr-inp').value.trim();startSearch();}});
+  on('btn-hdr-srch','click',()=>{ S.query=($('hdr-inp')||{}).value||'';startSearch(); });
+  on('btn-show-cmp','click',()=>{ S.tab='compare';render(); });
+  on('chat-inp','keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();} });
+  on('chat-send','click',sendChat);
+
+  document.querySelectorAll('.chip').forEach(el=>el.addEventListener('click',()=>{
+    S.query=el.dataset.q; if($('hero-inp')) $('hero-inp').value=S.query; startSearch();
+  }));
+  document.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>{S.tab=el.dataset.tab;render();}));
+  document.querySelectorAll('input[name=srt]').forEach(el=>el.addEventListener('change',()=>{S.sort=el.value;render();}));
+  document.querySelectorAll('input[name=rtn]').forEach(el=>el.addEventListener('change',()=>{S.minR=parseFloat(el.value);render();}));
+  document.querySelectorAll('.cmp-btn').forEach(el=>el.addEventListener('click',()=>{
+    const id=el.dataset.id, idx=S.cmp.findIndex(p=>p.id===id);
+    if(idx>=0) S.cmp.splice(idx,1);
+    else{ const p=S.prods.find(x=>x.id===id); if(p){if(S.cmp.length>=3)S.cmp.shift();S.cmp.push(p);} }
+    render();
+  }));
+  document.querySelectorAll('.ai-btn').forEach(el=>el.addEventListener('click',()=>{
+    const p=S.prods.find(x=>x.id===el.dataset.id);
+    if(p){S.msgs=[{r:'ai',c:'I can help with the '+p.name+'.\n\nCurrently from '+fmt(minP(p))+' with up to '+Math.max(...p.stores.map(s=>s.disc))+'% discount. What would you like to know?'}];S.tab='chat';render();}
+  }));
+  // Each store pill opens that store directly
+  document.querySelectorAll('.spill-link').forEach(el=>el.addEventListener('click',e=>{
+    e.preventDefault();
+    const url=el.dataset.url;
+    if(url&&url!=='#') window.open(url,'_blank');
+  }));
+  // Buy All — opens modal
+  document.querySelectorAll('.buy-all-btn').forEach(el=>el.addEventListener('click',()=>{
+    const p=S.prods.find(x=>x.id===el.dataset.id);
+    if(p) openBuyModal(p);
+  }));
+  document.querySelectorAll('.sqb').forEach(el=>el.addEventListener('click',()=>{
+    const ci=$('chat-inp'); if(ci){ci.value=el.dataset.q;ci.focus();}
+  }));
+}
+
+// ─── Buy All Modal ──────────────────────────────────────────
+function openBuyModal(p){
+  const stocked = p.stores.filter(s=>s.stock).sort((a,b)=>a.price-b.price);
+  const oos = p.stores.filter(s=>!s.stock);
+  const rows = stocked.map(s=>`
+    <div class="modal-store-row">
+      <div class="modal-store-left">
+        <div class="modal-store-dot" style="background:${s.color||'#888'}"></div>
+        <div>
+          <div class="modal-store-name">${s.name||s.id}</div>
+          <div class="modal-store-del">${s.free?'Free delivery':s.del} ${s.offer?'· '+s.offer:''}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="text-align:right">
+          <div class="modal-store-price">${fmt(s.price)}</div>
+          <div class="modal-store-disc">-${s.disc}% off</div>
+        </div>
+        <a class="modal-open-btn" href="${s.searchUrl||'#'}" target="_blank" rel="noopener">Open ↗</a>
+      </div>
+    </div>`).join('');
+  const oosRows = oos.map(s=>`
+    <div class="modal-store-row" style="opacity:0.4">
+      <div class="modal-store-left">
+        <div class="modal-store-dot" style="background:${s.color||'#888'}"></div>
+        <div class="modal-store-name">${s.name||s.id}</div>
+      </div>
+      <div class="modal-oos-tag">Out of stock</div>
+    </div>`).join('');
+
+  const mc=$('modal-container');
+  mc.innerHTML=`<div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-title">${p.img} ${p.name}</div>
+      <div class="modal-sub">Available on ${stocked.length} store${stocked.length!==1?'s':''} · Lowest: ${fmt(Math.min(...stocked.map(s=>s.price)))}</div>
+      <div class="modal-stores">${rows}${oosRows}</div>
+      <div class="modal-footer">
+        <button class="modal-open-all" id="btn-open-all">Open all ${stocked.length} stores ↗</button>
+        <button class="modal-close" id="btn-modal-close">Close</button>
+      </div>
+    </div>
+  </div>`;
+
+  on('modal-overlay','click',e=>{ if(e.target.id==='modal-overlay') closeModal(); });
+  on('btn-modal-close','click', closeModal);
+  on('btn-open-all','click',()=>{
+    stocked.forEach((s,i)=>{ setTimeout(()=>{ if(s.searchUrl&&s.searchUrl!=='#') window.open(s.searchUrl,'_blank'); },i*150); });
+  });
+}
+
+function closeModal(){
+  const mc=$('modal-container'); if(mc) mc.innerHTML='';
+}
+
+// ─── Search ─────────────────────────────────────────────────
+async function startSearch(){
+  if(!S.query.trim()||S.searching) return;
+  S.view='results';S.tab='results';S.cmp=[];S.prods=[];S.searching=true;S.searchErr='';
+  render();
+  try{
+    const res=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:S.query})});
+    if(!res.ok) throw new Error('Server error');
+    const data=await res.json();
+    S.prods=data.products||[];
+    S.category=data.category||'general';
+  }catch(e){
+    S.searchErr='Could not load results. Please try again.';
+    S.prods=[];
+  }
+  S.searching=false;
+  render();
+}
+
+// ─── Chat ────────────────────────────────────────────────────
+async function sendChat(){
+  const inp=$('chat-inp');
+  if(!inp||!inp.value.trim()||S.chatLoading) return;
+  const msg=inp.value.trim(); inp.value='';
+  S.msgs=[...S.msgs,{r:'user',c:msg}];S.chatLoading=true;render();
+  try{
+    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,products:S.prods,history:S.msgs.slice(0,-1)})});
+    if(!res.ok) throw new Error();
+    const data=await res.json();
+    S.msgs=[...S.msgs,{r:'ai',c:data.reply||'Sorry, try again.'}];
+  }catch(e){
+    S.msgs=[...S.msgs,{r:'ai',c:'Connection error. Please try again.'}];
+  }
+  S.chatLoading=false;render();
+}
+
+// ─── Views ──────────────────────────────────────────────────
+function renderHome(){
+  const storePills=Object.entries(ALL_STORES).slice(0,12).map(([id,s])=>
+    `<div class="store-logo-pill"><div class="store-logo-dot" style="background:${s.color}"></div>${s.name}</div>`
+  ).join('');
+  return `<div class="hero">
+    <div class="hero-badge"><div class="hero-badge-dot"></div>Compares across 16 Indian stores</div>
+    <h1 class="hero-h1">Find the <em>best deal</em><br>before you buy anything</h1>
+    <p class="hero-sub">Search any product — phones, TVs, shoes, groceries, beauty, anything. DealRadar instantly compares prices across every major Indian store and takes you straight to the best deal.</p>
+    <div class="hero-form">
+      <div class="hero-iw"><span class="hero-ic">🔍</span><input id="hero-inp" placeholder="e.g. gaming monitor, air fryer, Nike sneakers..."/></div>
+      <button class="hero-btn" id="hero-go">Compare →</button>
+    </div>
+    <div class="chips">${CHIPS.map(s=>`<button class="chip" data-q="${s}">${s}</button>`).join('')}</div>
+    <div class="store-logos">${storePills}</div>
+    <div class="hero-stats">
+      <div><div class="stat-val">16</div><div class="stat-lbl">Stores</div></div>
+      <div><div class="stat-val">AI</div><div class="stat-lbl">Powered</div></div>
+      <div><div class="stat-val">Any</div><div class="stat-lbl">Product</div></div>
+    </div>
+  </div>`;
+}
+
+function renderApp(){
+  const tl={results:'Results'+(S.prods.length?` (${S.prods.length})`:''),compare:`Compare (${S.cmp.length})`,chat:'AI Assistant'};
+  const tabs=['results','compare','chat'].map(t=>`<button class="tab ${S.tab===t?'on':''}" data-tab="${t}">${t==='results'?'◈':t==='compare'?'⊟':'◉'} ${tl[t]}</button>`).join('');
+  let content='';
+  if(S.tab==='results') content=renderResults();
+  else if(S.tab==='compare') content=renderCompare();
+  else content=renderChat();
+  return `<div class="app-body"><div class="tabs">${tabs}</div>${content}</div>`;
+}
+
+function renderResults(){
+  if(S.searching) return `<div class="loading-state">
+    <div class="load-txt"><div class="spinner"></div>Searching for <strong>"${S.query}"</strong> across 16 stores...</div>
+    ${[1,2,3,4].map(()=>`<div class="shim"></div>`).join('')}
+  </div>`;
+  if(S.searchErr) return `<div class="err-box">⚠️ ${S.searchErr}</div>`;
+  if(!S.prods.length) return `<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">No results found</div><p>Try a different search term.</p></div>`;
+
+  let ps=[...S.prods].filter(p=>p.rating>=S.minR);
+  if(S.sort==='pl') ps.sort((a,b)=>minP(a)-minP(b));
+  else if(S.sort==='ph') ps.sort((a,b)=>minP(b)-minP(a));
+  else if(S.sort==='rt') ps.sort((a,b)=>b.rating-a.rating);
+  else if(S.sort==='dc') ps.sort((a,b)=>Math.max(...b.stores.map(s=>s.disc))-Math.max(...a.stores.map(s=>s.disc)));
+
+  const recs=ps.map(p=>`<div class="rec"><div class="rec-ic">${p.img}</div><div class="rec-lb">${p.badge}</div><div class="rec-nm">${p.name}</div><div class="rec-pr">${fmt(minP(p))}</div></div>`).join('');
+
+  const sidebar=`<div class="sidebar">
+    <div class="fbox">
+      <div class="fsec"><div class="ftit">Sort by</div>
+        ${[['relevance','Relevance'],['pl','Price: Low → High'],['ph','Price: High → Low'],['rt','Highest Rated'],['dc','Best Discount']].map(([v,l])=>`<label class="rlbl ${S.sort===v?'on':''}"><input type="radio" name="srt" value="${v}" ${S.sort===v?'checked':''}> ${l}</label>`).join('')}
+      </div>
+      <div class="fsec"><div class="ftit">Min Rating</div>
+        ${[[4.5,'4.5★ and above'],[4.0,'4.0★ and above'],[0,'Show all']].map(([v,l])=>`<label class="rlbl ${S.minR===v?'on':''}"><input type="radio" name="rtn" value="${v}" ${S.minR===v?'checked':''}> ${l}</label>`).join('')}
+      </div>
+    </div>
+    <div class="fbox">
+      <div class="ftit">How it works</div>
+      <div style="font-size:12px;color:#666;line-height:1.7">
+        <div style="margin-bottom:6px">🔍 Search any product</div>
+        <div style="margin-bottom:6px">⚡ AI finds prices across all stores</div>
+        <div style="margin-bottom:6px">👆 Click any price pill to open that store</div>
+        <div>🛒 "Buy Now" opens all stores at once so you pick the best</div>
+      </div>
+    </div>
+  </div>`;
+
+  const cards=ps.map(p=>{
+    const mp=minP(p); const bs=bestStore(p); const ic=inCmp(p.id);
+    const stockedCount=p.stores.filter(s=>s.stock).length;
+    const pills=p.stores.map(s=>{
+      const low=s.stock&&s.price===mp;
+      return `<div class="spill ${low?'low':''} ${!s.stock?'oos':''} spill-link" data-url="${s.searchUrl||'#'}" title="${s.stock?'Click to open '+s.name:'Out of stock on '+s.name}">
+        <span class="spill-open-icon">↗</span>
+        <div class="sstore-dot" style="background:${s.color||'#888'}"></div>
+        <div class="sn">${s.name||s.id}</div>
+        <div class="sp">${fmt(s.price)}</div>
+        <div class="sd">-${s.disc}%</div>
+        ${s.offer?`<div class="so">${s.offer}</div>`:''}
+        ${!s.stock?`<div class="soos">Out of stock</div>`:`<div class="sdl">${s.free?'Free delivery':s.del}</div>`}
+      </div>`;
+    }).join('');
+    return `<div class="pc ${ic?'sel':''}">
+      <div class="pci">
+        <div class="pimg">${p.img}</div>
+        <div class="pinfo">
+          <div class="ptop">
+            <div>
+              <span class="bdg ${p.bc}">${p.badge}</span>
+              <div class="pname">${p.name}</div>
+              <div class="rrow"><span class="stars">${'★'.repeat(Math.round(p.rating))}</span><span class="rv">${p.rating}</span><span class="rc">(${Number(p.reviews).toLocaleString()} reviews)</span></div>
+            </div>
+            <div class="pblk">
+              <div class="plbl">Lowest price</div>
+              <div class="pmain">${fmt(mp)}</div>
+              <div class="pst">at ${bs.name||bs.id}</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#888;margin-bottom:6px;margin-top:2px">👆 Click any store to open it directly</div>
+          <div class="spills">${pills}</div>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="abt cmp-btn ${ic?'on':''}" data-id="${p.id}">${ic?'✓ Added':'+ Compare'}</button>
+        <button class="abt ai-btn" data-id="${p.id}">◉ Ask AI</button>
+        <button class="buy-all-btn" data-id="${p.id}">
+          🛒 Buy Now <span class="store-count">${stockedCount} stores</span>
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `<div class="srch-label">Results for <strong>"${S.query}"</strong> — click any price to go directly to that store</div>
+    <div class="rec-band">${recs}</div>
+    <div class="layout">${sidebar}<div class="main">${cards}</div></div>`;
+}
+
+function renderCompare(){
+  if(!S.cmp.length) return `<div class="empty"><div class="empty-icon">⊟</div><div class="empty-title">Nothing to compare yet</div><p>Go to Results and click "+ Compare" on up to 3 products.</p></div>`;
+  const ps=S.cmp; const sk=Object.keys(ps[0].specs||{});
+  const cols=ps.map(p=>`<th><div class="cth-img">${p.img}</div><div class="cth-n">${p.name}</div><div class="cth-p">${fmt(minP(p))}</div><span class="bdg ${p.bc}" style="margin-top:6px;display:inline-block">${p.badge}</span></th>`).join('');
+  const srows=sk.map(k=>`<tr><td class="rlb">${k}</td>${ps.map(p=>`<td class="cv">${(p.specs||{})[k]||'—'}</td>`).join('')}</tr>`).join('');
+  return `<div class="ctbl-wrap"><table class="ctbl">
+    <thead><tr><th class="rlb"></th>${cols}</tr></thead>
+    <tbody>
+      <tr><td class="rlb">Rating</td>${ps.map(p=>`<td class="cv">★ ${p.rating} <span style="color:#888;font-size:11px">(${Number(p.reviews).toLocaleString()})</span></td>`).join('')}</tr>
+      ${srows}
+      <tr><td class="rlb">Store Prices</td>${ps.map(p=>`<td class="cv">${p.stores.filter(s=>s.stock).sort((a,b)=>a.price-b.price).map(s=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px;gap:8px">
+          <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:${s.color||'#888'};display:inline-block"></span>${s.name||s.id}</span>
+          <a href="${s.searchUrl||'#'}" target="_blank" style="font-weight:700;color:#BA7517;text-decoration:none">${fmt(s.price)} ↗</a>
+        </div>`).join('')}</td>`).join('')}</tr>
+      <tr><td class="rlb">Pros</td>${ps.map(p=>`<td class="cv">${(p.pros||[]).map(x=>`<div class="pro-item"><span>✓</span>${x}</div>`).join('')}</td>`).join('')}</tr>
+      <tr><td class="rlb">Cons</td>${ps.map(p=>`<td class="cv">${(p.cons||[]).map(x=>`<div class="con-item"><span>✗</span>${x}</div>`).join('')}</td>`).join('')}</tr>
+      <tr><td class="rlb">Sentiment</td>${ps.map(p=>`<td class="cv">
+        <div class="sbar"><div style="width:${(p.sent||{}).p||0}%;background:#059669;height:6px"></div><div style="width:${(p.sent||{}).n||0}%;background:#F59E0B;height:6px"></div><div style="width:${(p.sent||{}).b||0}%;background:#DC2626;height:6px"></div></div>
+        <div style="display:flex;gap:8px;font-size:11px"><span style="color:#065F46">✓ ${(p.sent||{}).p||0}%</span><span style="color:#92400E">~ ${(p.sent||{}).n||0}%</span><span style="color:#991B1B">✗ ${(p.sent||{}).b||0}%</span></div>
+      </td>`).join('')}</tr>
+    </tbody>
+  </table></div>`;
+}
+
+function renderChat(){
+  const empty=!S.msgs.length?`<div style="text-align:center;padding:60px 20px;color:#888">
+    <div style="font-size:40px;margin-bottom:12px">◉</div>
+    <div style="font-size:15px;font-weight:700;color:#333;margin-bottom:6px">DealRadar AI</div>
+    <div style="font-size:13px">Ask me anything about the products shown.</div>
+  </div>`:'';
+  const msgs=S.msgs.map(m=>`<div class="cmsg ${m.r}"><div class="cavtr ${m.r==='ai'?'ai':'hm'}">${m.r==='ai'?'AI':'You'}</div><div class="cbbl">${m.c}</div></div>`).join('');
+  const typing=S.chatLoading?`<div class="cmsg ai"><div class="cavtr ai">AI</div><div class="cbbl"><div class="typing"><span></span><span></span><span></span></div></div></div>`:'';
+  const plist=S.prods.length?`<div class="sbox"><div class="stit">Products in view</div>${S.prods.map(p=>`<div style="padding:7px 0;border-bottom:1px solid #f0ece4;font-size:12px"><div style="font-weight:600">${p.name}</div><div style="color:#BA7517;font-weight:600">${fmt(minP(p))}</div></div>`).join('')}</div>`:'';
+  const suggs=QSUGG.map(q=>`<button class="sqb" data-q="${q}">${q}</button>`).join('');
+  return `<div class="chat-wrap">
+    <div class="chat-main"><div class="cbox">
+      <div class="chdr"><div class="cavt-wrap">◉</div><div><div class="cname">DealRadar AI</div><div class="cstat"><div class="cstat-dot"></div>Online — powered by Claude</div></div></div>
+      <div class="cmsgs" id="cmsgs">${empty}${msgs}${typing}</div>
+      <div class="cinp-row"><input id="chat-inp" placeholder="Ask about specs, value, which to buy..."/><button id="chat-send">↑</button></div>
+    </div></div>
+    <div class="sugg-col"><div class="sbox"><div class="stit">Quick questions</div>${suggs}</div>${plist}</div>
+  </div>`;
+}
+
+render();
+</script>
+</body>
+</html>
